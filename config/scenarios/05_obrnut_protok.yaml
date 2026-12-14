@@ -1,0 +1,28 @@
+id: "05_obrnut_protok"
+name: "Obrnut protok i neovlasceni prikljucak"
+description: >
+  Dva nacina uzimanja vode mimo obracuna: okretanje brojila naopako i
+  obilazni vod koji zaobilazi brojilo. Kod obilaznog voda brojilo je
+  potpuno ispravno — greska se vidi samo u bilansu zone.
+seed: 1005
+start: "2025-06-01T00:00"
+duration: "12d"
+step: "15m"
+faults:
+  - fault: "reverse_flow"
+    target: "VM-Z1-12"
+    start: "2025-06-05T23:10"
+    end: "2025-06-05T23:50"
+    magnitude: 240.0
+    params: { volume_l: 160 }
+    description: "Brojilo okrenuto naopako radi umanjenja stanja."
+
+  - fault: "meter_bypass"
+    target: "VM-Z3-05"
+    start: "2025-06-07T06:00"
+    magnitude: 900.0
+    params: { bypass_fraction: 0.6 }
+    description: "Obilazni vod: 60% potrosnje ide mimo brojila."
+notes:
+  - "Obilazni vod je najtezi slucaj u celom projektu."
+  - "Nijedan pojedinacni detektor ga ne vidi; otkriva ga tek fuzija sa zonskim bilansom."

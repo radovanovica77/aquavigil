@@ -1,0 +1,96 @@
+id: "11_kombinovani"
+name: "Kombinovani scenario"
+description: >
+  Najtezi test i glavni scenario za odbranu projekta. Sve vrste dogadjaja
+  se odvijaju istovremeno u istoj mrezi, ukljucujuci i dva mamca. Ovde se
+  vidi razlika izmedju osam nezavisnih detektora i jedinstvene arbitraze:
+  vise dokaza se sudara i sistem mora da presudi, a ne da izlista alarme.
+seed: 1011
+start: "2025-06-01T00:00"
+duration: "28d"
+step: "15m"
+faults:
+  - fault: "household_leak"
+    target: "VM-Z1-03"
+    start: "2025-06-04T09:00"
+    magnitude: 16.0
+    params: { profile: "constant" }
+    description: "Curenje kod korisnika."
+
+  - fault: "pipe_burst"
+    target: "VM-Z2-11"
+    start: "2025-06-11T02:15"
+    end: "2025-06-11T06:40"
+    magnitude: 3400.0
+    params: { pressure_drop_bar: 1.1 }
+    description: "Pucanje cevi u gluvo doba noci."
+
+  - fault: "magnet_tamper"
+    target: "VM-Z1-08"
+    start: "2025-06-06T20:00"
+    end: "2025-06-16T08:00"
+    magnitude: 0.2
+    params: { magnet_sensor_triggered: false, registered_fraction: 0.2 }
+    description: "Manipulacija bez signala sa senzora."
+
+  - fault: "meter_bypass"
+    target: "VM-Z3-05"
+    start: "2025-06-08T06:00"
+    magnitude: 1100.0
+    params: { bypass_fraction: 0.55 }
+    description: "Obilazni vod oko brojila."
+
+  - fault: "network_leak"
+    target: "Z1"
+    start: "2025-06-05T00:00"
+    magnitude: 520.0
+    params: { node: "RAZVOD_Z1", emitter_coefficient: 0.38 }
+    description: "Gubitak u mrezi zone Z1."
+
+  - fault: "stuck_meter"
+    target: "VM-Z2-05"
+    start: "2025-06-09T14:00"
+    magnitude: 0.0
+    params: { freeze_totalizer: true }
+    description: "Zaglavljeno brojilo."
+
+  - fault: "calibration_drift"
+    target: "VM-Z2-09"
+    start: "2025-06-09T00:00"
+    magnitude: -0.20
+    params: { drift_pct_per_week: -8.0, max_drift_pct: -20.0 }
+    description: "Drift kalibracije."
+
+  - fault: "battery_depletion"
+    target: "VM-Z1-14"
+    start: "2025-06-02T00:00"
+    magnitude: 30.0
+    params: { start_battery_pct: 22.0, drain_multiplier: 30.0 }
+    description: "Baterija pri kraju veka."
+
+  - fault: "backflow_event"
+    target: "VM-Z2-10"
+    start: "2025-06-14T10:00"
+    end: "2025-06-14T11:40"
+    magnitude: 70.0
+    params: { turbidity_ntu: 4.6, temp_jump_c: 3.5 }
+    description: "Povratni tok."
+
+  - fault: "vacation"
+    target: "VM-Z1-11"
+    start: "2025-06-07T05:00"
+    end: "2025-06-17T20:00"
+    magnitude: 0.0
+    params: {}
+    description: "MAMAC: legitimno odsustvo korisnika."
+
+  - fault: "high_consumption"
+    target: "VM-Z3-01"
+    start: "2025-06-12T07:00"
+    end: "2025-06-13T19:00"
+    magnitude: 2.4
+    params: { multiplier: 2.4 }
+    description: "MAMAC: opravdano povecana potrosnja u pogonu."
+notes:
+  - "Jedanaest dogadjaja, od cega dva mamca koja ne smeju da proizvedu alarm."
+  - "Ovo je scenario koji se pusta na odbrani."

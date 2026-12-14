@@ -1,0 +1,37 @@
+id: "10_kontaminacija"
+name: "Povratni tok i rizik od kontaminacije"
+description: >
+  Pad pritiska u mrezi izaziva usisavanje vode iz korisnicke instalacije
+  nazad u javnu mrezu. To je zdravstveni rizik i najozbiljniji dogadjaj
+  u celom sistemu — trazi trenutno zatvaranje ventila.
+seed: 1010
+start: "2025-06-01T00:00"
+duration: "10d"
+step: "15m"
+faults:
+  - fault: "pressure_drop"
+    target: "Z2"
+    start: "2025-06-05T09:00"
+    end: "2025-06-05T12:30"
+    magnitude: 1.8
+    params: { target_pressure_bar: 1.4 }
+    description: "Pad pritiska u zoni Z2 zbog radova na mrezi."
+
+  - fault: "backflow_event"
+    target: "VM-Z2-10"
+    start: "2025-06-05T09:40"
+    end: "2025-06-05T11:20"
+    magnitude: 85.0
+    params: { turbidity_ntu: 5.2, temp_jump_c: 4.1 }
+    description: "Povratni tok sa naglim porastom mutnoce i temperature."
+
+  - fault: "pressure_surge"
+    target: "Z2"
+    start: "2025-06-05T12:35"
+    end: "2025-06-05T13:00"
+    magnitude: 2.1
+    params: {}
+    description: "Hidraulicki udar pri vracanju pritiska."
+notes:
+  - "Lanac dogadjaja: pad pritiska izaziva povratni tok, vracanje pritiska izaziva udar."
+  - "Ispituje se da li sistem prepozna uzrocnu vezu, a ne tri nezavisna alarma."

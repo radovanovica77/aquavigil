@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>{naslov}</title>
+<style>
+    * {{ box-sizing: border-box; }}
+    body {{ font-family: "Segoe UI", Arial, sans-serif; margin: 0; padding: 32px 40px;
+           color: #1a1f24; background: #f7f8fa; line-height: 1.5; }}
+    header {{ border-bottom: 3px solid #1b6ca8; padding-bottom: 16px; margin-bottom: 28px; }}
+    h1 {{ margin: 0 0 6px; font-size: 26px; color: #10394f; }}
+    h2 {{ font-size: 18px; color: #10394f; margin: 32px 0 12px;
+         border-left: 4px solid #1b6ca8; padding-left: 10px; }}
+    .meta {{ color: #5a6672; font-size: 13px; }}
+    .meta span {{ margin-right: 18px; }}
+    .zaglavlje {{ background: #e8f2f8; border: 1px solid #bcd9ea; border-radius: 6px;
+                 padding: 14px 18px; font-size: 15px; margin-bottom: 8px; }}
+    .kartice {{ display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 6px; }}
+    .kartica {{ background: #fff; border: 1px solid #dfe4ea; border-radius: 6px;
+               padding: 12px 16px; min-width: 150px; }}
+    .kartica .oznaka {{ display: block; font-size: 11px; text-transform: uppercase;
+                       letter-spacing: .5px; color: #6b7885; }}
+    .kartica .vrednost {{ display: block; font-size: 21px; font-weight: 600; color: #10394f; }}
+    table.tabela {{ border-collapse: collapse; width: 100%; background: #fff;
+                   font-size: 13px; margin: 8px 0 4px; }}
+    table.tabela th {{ background: #10394f; color: #fff; text-align: left;
+                      padding: 8px 10px; font-weight: 600; }}
+    table.tabela td {{ border-bottom: 1px solid #eceff2; padding: 7px 10px; }}
+    table.tabela tr:nth-child(even) td {{ background: #fafbfc; }}
+    .prazno {{ color: #7a8894; font-style: italic; }}
+    footer {{ margin-top: 40px; padding-top: 14px; border-top: 1px solid #dfe4ea;
+             font-size: 12px; color: #6b7885; }}
+    .napomena {{ background: #fffaf0; border: 1px solid #f0dfc0; border-radius: 6px;
+                padding: 12px 16px; font-size: 13px; margin-top: 10px; }}
+    @media print {{ body {{ background: #fff; padding: 0; }} h2 {{ page-break-after: avoid; }} }}
+</style>
+</head>
+<body>
+<header>
+  <h1>{naslov}</h1>
+  <div class="meta">
+    <span><b>Pokretanje:</b> {run_id}</span>
+    <span><b>Scenario:</b> {scenario}</span>
+    <span><b>Oznaka:</b> {oznaka}</span>
+    <span><b>Seme:</b> {seme}</span>
+  </div>
+  <div class="meta">
+    <span><b>Simulirani period:</b> {period}</span>
+    <span><b>Izvestaj generisan:</b> {generisano}</span>
+  </div>
+</header>
+
+<div class="zaglavlje">{zaglavlje}</div>
+<div class="napomena">
+  Pokazatelji se racunaju poredjenjem tabele <code>injected_faults</code> (kvarovi koje je
+  scenario ubacio, nedostupni detektorima) sa tabelama <code>hypotheses</code> i
+  <code>alarms</code>. Pokretanje je ponovljivo: isto seme daje isti niz dogadjaja.
+</div>
+
+<h2>Tacnost prepoznavanja</h2>
+{kartice_tacnost}
+<p class="meta"><b>Tacan uzrok</b> znaci da je sistem imenovao tacno onaj kvar koji je ubacen.
+<b>Tacan postupak</b> znaci da je presuda iz iste akcione grupe: kada se zaglavljeno brojilo
+ne moze razluciti od manipulacije, operater u oba slucaja salje ekipu na teren, pa je odluka
+ispravna iako uzrok nije jednoznacno utvrdjen.</p>
+
+<h2>Ishod po pojedinacnom kvaru</h2>
+{tabela_ishoda}
+
+<h2>Zbirno po uzroku</h2>
+{tabela_po_uzroku}
+
+<h2>Matrica konfuzije</h2>
+{tabela_konfuzije}
+
+<h2>Lazni alarmi</h2>
+<p class="meta">Alarmi na mernim mestima na kojima nije ubacen nijedan kvar.</p>
+{tabela_laznih}
+
+<h2>Upravljanje energijom</h2>
+{kartice_energija}
+<p class="meta">Fiksan raspored znaci da bi svaki uredjaj stalno radio u uobicajenom rezimu.
+Adaptivni raspored menja ucestalost javljanja prema procenjenom riziku, pa se baterija
+trosi tamo gde sumnja postoji.</p>
+
+<h2>Bilans vode</h2>
+{kartice_voda}
+{tabela_zona}
+
+<h2>Ubaceni kvarovi (prava istina)</h2>
+{tabela_kvarova}
+
+<h2>Alarmi</h2>
+{tabela_alarma}
+
+<h2>Izdate komande</h2>
+{tabela_komandi}
+
+<h2>Doprinos detektora</h2>
+{tabela_detektora}
+
+<h2>Raspodela presuda po uzroku</h2>
+{tabela_uzroka}
+
+<footer>
+  AquaVigil — IoT sistem za daljinsko ocitavanje vodomera sa arbitrazom uzroka odstupanja.
+  Izvestaj je generisan iz baze data/aquavigil.db i prikazuje iskljucivo izmerene vrednosti.
+</footer>
+</body>
+</html>

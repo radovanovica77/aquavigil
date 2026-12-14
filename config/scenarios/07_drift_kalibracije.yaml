@@ -1,0 +1,29 @@
+id: "07_drift_kalibracije"
+name: "Drift kalibracije brojila"
+description: >
+  Brojilo radi, ali sistematski gresi. Nema alarma ni sumnje — potrosnja
+  izgleda normalno. Otkriva se jedino poredjenjem sa digitalnim blizancem
+  i kroz stalno malo odstupanje u zonskom bilansu.
+seed: 1007
+start: "2025-06-01T00:00"
+duration: "28d"
+step: "15m"
+faults:
+  - fault: "calibration_drift"
+    target: "VM-Z2-09"
+    start: "2025-06-09T00:00"
+    magnitude: -0.20
+    params: { drift_pct_per_week: -8.0, max_drift_pct: -20.0 }
+    description: "Brojilo postepeno pocinje da meri manje, do 20% ispod stvarnog."
+
+  - fault: "calibration_drift"
+    target: "VM-Z3-02"
+    start: "2025-06-10T00:00"
+    magnitude: 0.15
+    params: { drift_pct_per_week: 6.0, max_drift_pct: 15.0 }
+    description: "Brojilo meri vise nego sto stvarno protice — korisnik placa tudju vodu."
+notes:
+  - "Dnevna potrosnja ima sum od 15-20%, pa se drift vidi tek kroz vise dana; u praksi se dijagnostikuje mesecima."
+  - "Drift pocinje posle prvih 10 dana, koliko sistemu treba da utvrdi referentno ponasanje brojila."
+  - "Mete su glavno brojilo zgrade i industrija: velika i stabilna potrosnja, gde drift najvise kosta."
+  - "Drugi slucaj je vazan: greska na stetu korisnika, a ne vodovoda."

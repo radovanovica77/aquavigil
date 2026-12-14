@@ -1,0 +1,237 @@
+# ============================================================
+#  AquaVigil — centralna podesavanja
+#
+#  Svaki modul cita parametre odavde. Nijedna vrednost nije
+#  upisana u kod, pa se ponasanje sistema menja bez diranja
+#  programa — sto je i uslov za ozbiljno eksperimentisanje.
+# ============================================================
+
+simulation:
+  start: "2025-06-01T00:00"     # pocetak virtuelnog vremena
+  duration: "14d"               # trajanje simulacije
+  step: "15m"                   # korak: 96 koraka dnevno
+  seed: 42                      # seme slucajnosti — obezbedjuje ponovljivost
+  pace: 0.0                     # stvarnih sekundi po koraku (0 = najbrze moguce)
+  warmup: "1d"                  # pocetni period koji detektori koriste za ucenje
+
+network_model:
+  inp_file: "config/network.inp"
+  meters_file: "config/meters.yaml"
+  # Jedan staticki EPANET proracun traje oko 12 ms, pa se hidraulika
+  # resava u svakom koraku. Vece vrednosti ubrzavaju simulaciju uz
+  # ponovnu upotrebu poslednjeg resenja pritiska.
+  solve_every_steps: 1
+  fallback_solver: true         # ako WNTR zakaze, koristi se pojednostavljeni model
+
+# ------------------------------------------------------------
+#  Merni uredjaj
+# ------------------------------------------------------------
+
+device:
+  # Klasa tacnosti R160: greska do 2% u normalnom opsegu,
+  # do 5% u donjem opsegu (mali protoci).
+  accuracy_normal_pct: 2.0
+  accuracy_low_pct: 5.0
+  low_flow_threshold_lph: 30.0
+  # Prag pokretanja: ispod ovoga mehanicko brojilo ne registruje protok.
+  # Zbog toga se sporo curenje kod korisnika i ne vidi na racunu.
+  start_flow_lph: 3.0
+  resolution_liters: 1.0        # najmanji prikaz na brojilu
+  quantization: true
+
+  sensors:
+    pressure_noise_bar: 0.03
+    temperature_noise_c: 0.25
+    turbidity_noise_ntu: 0.04
+    base_water_temp_c: 13.5
+    seasonal_temp_amplitude_c: 2.0
+
+battery:
+  capacity_mah: 8500            # dve litijumske D celije
+  nominal_voltage: 3.6
+  cutoff_voltage: 3.0
+  sleep_current_ua: 12.0        # stalna potrosnja u mirovanju
+  sample_cost_mah: 0.004        # jedno merenje
+  packet_cost_mah:              # jedno javljanje, po tehnologiji
+    nb_iot: 0.110
+    lorawan: 0.048
+    lte_m: 0.140
+    wmbus: 0.020
+  retransmit_penalty: 1.6       # neuspelo slanje kosta vise od uspesnog
+  valve_cycle_cost_mah: 2.5     # zatvaranje ili otvaranje ventila
+  self_discharge_pct_year: 1.0
+
+# Rezimi rada: srz energetski svesnog upravljanja.
+# Sistem sam prebacuje uredjaj u vise rezime kada poraste procenjeni rizik,
+# i vraca ga u nize kada se stanje smiri.
+device_modes:
+  eco:      { sample_min: 60, report_min: 1440 }
+  normal:   { sample_min: 15, report_min: 360 }
+  vigilant: { sample_min: 5,  report_min: 60 }
+  alert:    { sample_min: 1,  report_min: 15 }
+  sleep:    { sample_min: 60, report_min: 1440 }
+
+# ------------------------------------------------------------
+#  Komunikacija
+# ------------------------------------------------------------
+
+communication:
+  technology: "nb_iot"
+  base_packet_loss: 0.02        # osnovna verovatnoca gubitka paketa
+  rssi_mean_dbm: -92.0
+  rssi_std_dbm: 7.0
+  weak_signal_dbm: -108.0       # ispod ovoga gubitak paketa naglo raste
+  weak_signal_loss: 0.25
+  max_retries: 2
+  payload_bytes: 24
+  encryption: "AES-128-GCM"
+  # Glavni kljuc iz koga se izvodi kljuc svakog uredjaja (HKDF sa meter_id).
+  # U stvarnom sistemu bi stajao u HSM-u, ovde je u konfiguraciji radi demonstracije.
+  master_key_hex: "3f1a9c2e5b7d4f80a1c3e5d7b9f2468c"  # demo kljuc, samo za simulaciju
+  key_rotation_days: 30
+  ledger_enabled: true          # lanac heseva nad zapisima
+
+# ------------------------------------------------------------
+#  Detektori
+# ------------------------------------------------------------
+
+detectors:
+  d1_leak_burst:
+    night_window: [2, 4]              # sati u kojima se meri minimalni nocni protok
+    leak_min_lph: 8.0                 # trajni nocni protok iznad ovoga je sumnjiv
+    leak_persist_nights: 2            # mora da se ponovi vise noci
+    burst_factor: 6.0                 # skok u odnosu na uobicajeni protok
+    burst_abs_lph: 900.0
+
+  d2_theft_tamper:
+    reverse_flow_liters: 5.0          # zapremina obrnutog toka koja se prijavljuje
+    zero_consumption_hours: 48        # nulta potrosnja duza od ovoga je sumnjiva
+    magnet_immediate_alarm: true
+    profile_drop_ratio: 0.35          # nagli pad potrosnje bez objasnjenja
+
+  d3_zone_balance:
+    window_hours: 24
+    excess_ratio_floor: 0.025         # visak iznad naucenog osnovnog gubitka koji se prijavljuje
+    loss_warning_ratio: 0.15          # 15% ukupnog gubitka u zoni je upozorenje
+    loss_critical_ratio: 0.30
+    min_inlet_m3: 1.0                 # ispod ovoga bilans nije pouzdan
+
+  d4_forecast_billing:
+    history_days: 7
+    seasonality_hours: 24
+    anomaly_z_score: 3.0
+    billing_period_days: 30
+
+  d5_energy:
+    warn_battery_pct: 25.0
+    critical_battery_pct: 10.0
+    silence_hours: 12                 # posle koliko cutanja se sumnja na kvar
+    min_days_left: 30
+
+  d6_water_quality:
+    turbidity_warn_ntu: 1.0
+    turbidity_critical_ntu: 4.0
+    temp_jump_c: 3.0
+    backflow_min_liters: 2.0
+    pressure_drop_bar: 1.0            # pad pritiska uz mutnocu = rizik od kontaminacije
+
+  d7_meter_health:
+    stuck_hours: 36                   # nepromenjeno stanje brojila
+    variance_floor: 0.001             # premalo raspršenja = sumnjivo pravilna ocitavanja
+    drift_window_days: 5
+    drift_threshold_pct: 8.0
+    drift_min_daily_l: 1500.0          # drift se prati samo na brojilima sa ovolikom dnevnom potrosnjom
+
+  d8_pressure:
+    min_service_bar: 2.0              # zakonski minimum kod potrosaca
+    max_service_bar: 6.0
+    surge_bar: 1.5                    # skok izmedju dva ocitavanja
+    n1_exponent: 1.15                 # veza pritiska i curenja: Q ~ p^N1
+    optimization_step_bar: 0.2
+
+# ------------------------------------------------------------
+#  Fuzija dokaza — srz sistema
+# ------------------------------------------------------------
+
+fusion:
+  # Rezim rada: "arbitraza" kombinuje dokaze po Dempster-Shaferu, "nezavisno"
+  # pusta svaki dokaz da sam bude presuda (kao sistem sa osam odvojenih pravila).
+  # Drugi rezim postoji radi poredjenja i vidi se na stranici "Sta ako".
+  mode: "arbitraza"
+  window_hours: 6                     # koliko unazad se skupljaju dokazi
+  decay_half_life_hours: 3.0          # stariji dokaz ima manju tezinu
+  min_evidence_count: 1
+  conflict_threshold: 0.75            # iznad ovoga se presuda proglasava nepouzdanom
+  # Prag se odnosi na pignisticku verovatnocu nad 14 hipoteza: masa koja ostane
+  # na neznanju deli se na sve, pa je 0.40 ovde stroze nego sto na prvi pogled izgleda.
+  min_confidence_for_alarm: 0.40
+  min_margin: 0.10                    # razlika prva dva kandidata
+  discount_unreliable: 0.85           # umanjenje dokaza detektora sa slabim ulazom
+
+  # Pouzdanost pojedinacnog detektora. Dokaz slabijeg detektora se
+  # umanjuje pre kombinovanja — Shaferovo diskontovanje.
+  detector_reliability:
+    d1_leak_burst: 0.90
+    d2_theft_tamper: 0.85
+    d3_zone_balance: 0.80
+    d4_forecast_billing: 0.65
+    d5_energy: 0.95
+    d6_water_quality: 0.75
+    d7_meter_health: 0.85
+    d8_pressure: 0.70
+
+# ------------------------------------------------------------
+#  Kontrolni sloj — povratna sprega
+# ------------------------------------------------------------
+
+control:
+  enabled: true
+  auto_close_valve: true
+  auto_close_causes: ["pipe_burst", "backflow"]
+  auto_close_min_confidence: 0.75
+
+  # Preslikavanje procenjenog rizika u rezim uredjaja.
+  # Ovo je mehanizam koji stedi bateriju: uredjaj se javlja cesto
+  # samo kada za to postoji razlog.
+  risk_to_mode:
+    - { max_risk: 0.15, mode: "eco" }
+    - { max_risk: 0.40, mode: "normal" }
+    - { max_risk: 0.70, mode: "vigilant" }
+    - { max_risk: 1.01, mode: "alert" }
+
+  battery_override_pct: 8.0           # ispod ovoga uredjaj ide u sleep bez obzira na rizik
+  pressure_optimization: true
+  pressure_min_bar: 2.2
+  command_ttl_hours: 24
+
+# ------------------------------------------------------------
+#  Obracun
+# ------------------------------------------------------------
+
+billing:
+  currency: "RSD"
+  tariffs:
+    T1: { name: "Domacinstvo", price_per_m3: 78.0, fixed_monthly: 320.0 }
+    T2: { name: "Privreda",    price_per_m3: 162.0, fixed_monthly: 980.0 }
+  vat_pct: 10.0
+  period_days: 30
+
+# ------------------------------------------------------------
+#  Ocena tacnosti
+# ------------------------------------------------------------
+
+evaluation:
+  detection_confidence: 0.55          # prag da se presuda racuna kao detekcija
+  match_window_hours: 24              # koliko posle pocetka kvara detekcija jos vazi
+  count_benign_as_normal: true        # mamci se ocekuju kao "uredno stanje"
+
+# ------------------------------------------------------------
+#  Dashboard
+# ------------------------------------------------------------
+
+dashboard:
+  title: "AquaVigil"
+  refresh_seconds: 2
+  map_zoom: 14
+  max_points_per_chart: 3000
+  default_scenario: "11_kombinovani"

@@ -1,0 +1,27 @@
+id: "02_curenje_kod_korisnika"
+name: "Curenje u instalaciji korisnika"
+description: >
+  Propusni vodokotlic u dva domacinstva. Protok je mali i stalan, gubi se
+  u dnevnoj potrosnji i korisnik ga primeti tek na racunu. Vidi se jedino
+  po tome sto nocu protok nikad ne padne na nulu.
+seed: 1002
+start: "2025-06-01T00:00"
+duration: "14d"
+step: "15m"
+faults:
+  - fault: "household_leak"
+    target: "VM-Z1-03"
+    start: "2025-06-04T09:00"
+    magnitude: 14.0
+    params: { profile: "constant" }
+    description: "Propusni vodokotlic, oko 14 l/h neprekidno."
+
+  - fault: "household_leak"
+    target: "VM-Z2-06"
+    start: "2025-06-07T22:00"
+    magnitude: 6.5
+    params: { profile: "growing", growth_lph_per_day: 1.2 }
+    description: "Sporo curenje koje se postepeno pogorsava."
+notes:
+  - "Drugo curenje je namerno ispod praga pokretanja brojila na pocetku."
+  - "Ispituje se da li sistem prepozna trend pre nego sto protok postane ocigledan."

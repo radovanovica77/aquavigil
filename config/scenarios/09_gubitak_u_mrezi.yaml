@@ -1,0 +1,26 @@
+id: "09_gubitak_u_mrezi"
+name: "Gubitak u distributivnoj mrezi"
+description: >
+  Curenje na cevi izmedju ulaza u zonu i prikljucaka. Nijedno brojilo
+  ga ne vidi jer se voda gubi pre njih. Jedini trag je razlika izmedju
+  ulaza u zonu i zbira svih brojila — sustina bilansa mase.
+seed: 1009
+start: "2025-06-01T00:00"
+duration: "14d"
+step: "15m"
+faults:
+  - fault: "network_leak"
+    target: "Z1"
+    start: "2025-06-04T00:00"
+    magnitude: 480.0
+    params: { node: "RAZVOD_Z1", emitter_coefficient: 0.35 }
+    description: "Curenje na razvodnom cevovodu zone Z1, oko 480 l/h."
+
+  - fault: "network_leak"
+    target: "Z3"
+    start: "2025-06-09T16:00"
+    magnitude: 1150.0
+    params: { node: "ULAZ_Z3", emitter_coefficient: 0.80 }
+    description: "Vece curenje odmah po ulasku u zonu Z3."
+notes:
+  - "Cilj: sistem mora da kaze GUBITAK U MREZI, a ne da optuzi neko brojilo."

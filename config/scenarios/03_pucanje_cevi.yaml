@@ -1,0 +1,27 @@
+id: "03_pucanje_cevi"
+name: "Pucanje cevi"
+description: >
+  Nagli veliki protok uz pad pritiska u zoni. Ovde se meri kasnjenje
+  detekcije: koliko minuta prodje od pucanja do zatvaranja ventila.
+seed: 1003
+start: "2025-06-01T00:00"
+duration: "10d"
+step: "15m"
+faults:
+  - fault: "pipe_burst"
+    target: "VM-Z2-11"
+    start: "2025-06-05T14:20"
+    end: "2025-06-05T19:00"
+    magnitude: 2800.0
+    params: { pressure_drop_bar: 0.9 }
+    description: "Pucanje prikljucka, oko 2800 l/h."
+
+  - fault: "pipe_burst"
+    target: "VM-Z3-02"
+    start: "2025-06-08T03:40"
+    end: "2025-06-08T11:30"
+    magnitude: 5200.0
+    params: { pressure_drop_bar: 1.4 }
+    description: "Pucanje na industrijskom prikljucku, nocu — niko ne primeti."
+notes:
+  - "Drugo pucanje je nocu: covek ga ne bi video do jutra, sistem mora odmah."

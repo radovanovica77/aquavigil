@@ -1,0 +1,161 @@
+# ============================================================
+#  AquaVigil — profili potrosnje
+#
+#  Potrosnja se ne generise kao glatka kriva, nego kao niz
+#  pojedinacnih dogadjaja: pustanje vode u WC-u, tusiranje,
+#  ciklus ves masine. Zbir tih dogadjaja daje isprekidanu
+#  krivu sa siljcima, kakva je i stvarna potrosnja.
+#
+#  Zasto je to vazno: detektor curenja radi tako sto trazi
+#  stalan protok bez siljaka. Da je potrosnja generisana kao
+#  glatka sinusoida, detekcija bi bila trivijalna i rezultat
+#  bezvredan.
+#
+#  Vrednosti su usaglasene sa uobicajenim podacima o potrosnji
+#  u domacinstvima (oko 130-160 litara po osobi dnevno).
+# ============================================================
+
+fixtures:
+
+  wc:
+    name: "WC vodokotlic"
+    volume_l: [6.0, 9.0]          # opseg zapremine po upotrebi
+    duration_s: [45, 70]
+    uses_per_person_day: 5.2
+    hourly_weights: [1, 1, 1, 1, 2, 6, 14, 16, 11, 8, 7, 7, 8, 7, 6, 6, 8, 11, 13, 12, 10, 8, 5, 2]
+
+  tus:
+    name: "Tus"
+    volume_l: [38.0, 72.0]
+    duration_s: [300, 600]
+    uses_per_person_day: 0.72
+    hourly_weights: [0, 0, 0, 0, 1, 5, 16, 18, 10, 5, 3, 2, 2, 2, 3, 4, 7, 10, 14, 15, 12, 8, 4, 1]
+
+  kada:
+    name: "Kada"
+    volume_l: [120.0, 165.0]
+    duration_s: [420, 720]
+    uses_per_person_day: 0.06
+    hourly_weights: [0, 0, 0, 0, 0, 1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 6, 9, 12, 15, 14, 10, 6, 2, 0]
+
+  lavabo:
+    name: "Lavabo i kuhinjska slavina"
+    volume_l: [1.2, 5.5]
+    duration_s: [15, 90]
+    uses_per_person_day: 9.5
+    hourly_weights: [1, 1, 1, 1, 2, 5, 11, 12, 9, 7, 7, 8, 11, 9, 7, 7, 9, 12, 14, 12, 9, 6, 4, 2]
+
+  ves_masina:
+    name: "Ves masina"
+    volume_l: [42.0, 55.0]
+    duration_s: [2700, 4500]      # voda ne tece stalno, ali ciklus traje
+    uses_per_person_day: 0.28
+    hourly_weights: [0, 0, 0, 0, 0, 2, 6, 10, 13, 13, 11, 9, 7, 6, 6, 5, 4, 3, 3, 2, 2, 2, 1, 0]
+
+  sudo_masina:
+    name: "Masina za sudove"
+    volume_l: [11.0, 16.0]
+    duration_s: [1800, 2700]
+    uses_per_person_day: 0.22
+    hourly_weights: [0, 0, 0, 0, 0, 0, 1, 3, 6, 6, 5, 5, 8, 9, 5, 4, 5, 7, 11, 14, 12, 6, 2, 1]
+
+  basta:
+    name: "Zalivanje baste"
+    volume_l: [90.0, 260.0]
+    duration_s: [900, 2400]
+    uses_per_person_day: 0.10       # samo u toploj polovini godine
+    seasonal: true
+    hourly_weights: [0, 0, 0, 0, 1, 4, 9, 7, 3, 2, 1, 1, 1, 1, 2, 4, 8, 13, 17, 14, 8, 3, 1, 0]
+
+# ------------------------------------------------------------
+#  Tipovi mernih mesta
+#
+#  scale         — mnozitelj ukupne potrosnje
+#  fixtures      — koji uredjaji postoje
+#  weekend_factor — potrosnja vikendom u odnosu na radni dan
+#  base_flow_lph — stalna osnovna potrosnja (rashladni sistemi, ledomati)
+# ------------------------------------------------------------
+
+archetypes:
+
+  household:
+    name: "Porodicna kuca"
+    fixtures: [wc, tus, kada, lavabo, ves_masina, sudo_masina, basta]
+    scale: 1.0
+    weekend_factor: 1.18
+    base_flow_lph: 0.0
+    variability: 0.22               # koliko dan od dana odstupa
+
+  apartment:
+    name: "Stan"
+    fixtures: [wc, tus, kada, lavabo, ves_masina, sudo_masina]
+    scale: 0.92
+    weekend_factor: 1.12
+    base_flow_lph: 0.0
+    variability: 0.20
+
+  building_main:
+    name: "Glavno brojilo zgrade"
+    fixtures: [wc, tus, kada, lavabo, ves_masina, sudo_masina]
+    scale: 1.0
+    weekend_factor: 1.10
+    base_flow_lph: 2.0              # zajednicki prostori, pranje hodnika
+    variability: 0.10               # zbir mnogo stanova je stabilniji
+
+  commercial:
+    name: "Poslovni prostor"
+    fixtures: [wc, lavabo, sudo_masina]
+    scale: 1.0
+    weekend_factor: 0.35
+    base_flow_lph: 4.0
+    variability: 0.25
+    workday_hours: [7, 20]
+
+  industrial:
+    name: "Proizvodni pogon"
+    fixtures: [wc, lavabo]
+    scale: 1.0
+    weekend_factor: 0.55
+    base_flow_lph: 180.0            # tehnoloska voda tece stalno
+    variability: 0.14
+    shift_hours: [6, 22]
+
+  public:
+    name: "Javna ustanova"
+    fixtures: [wc, lavabo, sudo_masina]
+    scale: 1.0
+    weekend_factor: 0.08            # vikendom zatvoreno
+    base_flow_lph: 1.5
+    variability: 0.18
+    workday_hours: [7, 16]
+
+  zone_inlet:
+    name: "Ulaz u zonu"
+    fixtures: []
+    scale: 0.0
+    weekend_factor: 1.0
+    base_flow_lph: 0.0
+    variability: 0.0
+
+# ------------------------------------------------------------
+#  Sezonski uticaj
+# ------------------------------------------------------------
+
+seasonality:
+  # Mnozitelj potrosnje po mesecima: leti se vise trosi.
+  monthly: [0.88, 0.87, 0.92, 0.97, 1.05, 1.14, 1.22, 1.20, 1.06, 0.98, 0.92, 0.90]
+  # Temperatura vode u mrezi po mesecima, u stepenima Celzijusa.
+  water_temp_c: [7.5, 7.8, 9.2, 11.4, 13.8, 16.2, 18.4, 18.6, 16.8, 13.9, 10.8, 8.4]
+
+# ------------------------------------------------------------
+#  Odsustvo korisnika
+#
+#  Deo domacinstava ode na odmor. To pravi legitimnu nultu
+#  potrosnju koja lici na zaglavljeno brojilo — upravo zato
+#  sistem mora da ih razlikuje.
+# ------------------------------------------------------------
+
+absence:
+  probability_per_household: 0.12
+  duration_days: [4, 14]
+  months: [6, 7, 8]

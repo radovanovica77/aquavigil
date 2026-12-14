@@ -1,0 +1,281 @@
+[TITLE]
+
+[JUNCTIONS]
+;ID                      Elevation       Demand Pattern                 
+ CRP                     311.67979003               0                            ;
+ CVOR_A                  295.27559055               0                            ;
+ ULAZ_Z1                 308.39895013               0                            ;
+ ULAZ_Z2                 285.43307087               0                            ;
+ ULAZ_Z3                 278.87139108               0                            ;
+ RAZVOD_Z1               301.83727034               0                            ;
+ Z1_J01                  303.80577428  0.088057350786 residential                ;
+ Z1_J02                  300.52493438  0.088057350786 residential                ;
+ Z1_J03                  303.80577428  0.088057350786 residential                ;
+ Z1_J04                  300.52493438  0.088057350786 residential                ;
+ Z1_J05                  303.80577428  0.088057350786 residential                ;
+ Z1_J06                  300.52493438  0.088057350786 residential                ;
+ Z1_J07                  303.80577428  0.088057350786 residential                ;
+ Z1_J08                  300.52493438  0.088057350786 residential                ;
+ Z1_J09                  303.80577428  0.088057350786 residential                ;
+ Z1_J10                  300.52493438  0.088057350786 residential                ;
+ Z1_J11                  303.80577428  0.088057350786 residential                ;
+ Z1_J12                  300.52493438  0.088057350786 residential                ;
+ Z1_J13                  303.80577428  0.088057350786 residential                ;
+ Z1_J14                  300.52493438  0.088057350786 residential                ;
+ Z1_J15                  303.80577428   0.13942413874 residential                ;
+ Z1_J16                  300.52493438   0.13942413874 residential                ;
+ Z1_J17                  303.80577428   0.13942413874 residential                ;
+ Z1_J18                  300.52493438   0.13942413874 residential                ;
+ Z1_J19                  303.80577428   0.58704900524 public                     ;
+ RAZVOD_Z2               282.15223097               0                            ;
+ Z2_J01                  284.12073491  0.077050181938 residential                ;
+ Z2_J02                  280.83989501  0.077050181938 residential                ;
+ Z2_J03                  284.12073491  0.077050181938 residential                ;
+ Z2_J04                  280.83989501  0.077050181938 residential                ;
+ Z2_J05                  284.12073491  0.077050181938 residential                ;
+ Z2_J06                  280.83989501  0.077050181938 residential                ;
+ Z2_J07                  284.12073491  0.077050181938 residential                ;
+ Z2_J08                  280.83989501  0.077050181938 residential                ;
+ Z2_J09                  284.12073491   0.99064519634 residential                ;
+ Z2_J10                  280.83989501   0.99064519634 residential                ;
+ Z2_J11                  284.12073491   0.27517922121 commercial                 ;
+ Z2_J12                  280.83989501   0.27517922121 commercial                 ;
+ Z2_J13                  284.12073491   0.27517922121 commercial                 ;
+ Z2_J14                  280.83989501   0.27517922121 commercial                 ;
+ RAZVOD_Z3               275.59055118               0                            ;
+ Z3_J01                  277.55905512    2.2014337697 industrial                 ;
+ Z3_J02                  274.27821522    2.2014337697 industrial                 ;
+ Z3_J03                  277.55905512    2.2014337697 industrial                 ;
+ Z3_J04                  274.27821522   0.44028675393 commercial                 ;
+ Z3_J05                  277.55905512   0.44028675393 commercial                 ;
+ Z3_J06                  274.27821522   0.44028675393 commercial                 ;
+ Z3_J07                  277.55905512  0.091726407069 residential                ;
+ Z3_J08                  274.27821522  0.091726407069 residential                ;
+
+[RESERVOIRS]
+;ID                                   Head                  Pattern
+ IZVOR                   413.38582677                            ;
+
+[TANKS]
+;ID                              Elevation           Init Level            Min Level            Max Level             Diameter           Min Volume Volume Curve         Overflow            
+ TORANJ                  360.89238845     19.68503937    4.9212598425    29.527559055     45.93175853               0                                             ;
+
+[PIPES]
+;ID                   Node1                Node2                              Length             Diameter            Roughness           Minor Loss               Status
+ P_IZVOR              IZVOR                CRP                      721.7847769    15.748031496             130               0                 Open   ;
+ P_TORANJ             CRP                  TORANJ                  1837.2703412    11.811023622             130               0                 Open   ;
+ P_MAG_1              CRP                  CVOR_A                  1607.6115486    13.779527559             130               0                 Open   ;
+ P_MAG_Z1             CVOR_A               ULAZ_Z1                 1115.4855643     9.842519685             125               0                 Open   ;
+ P_MAG_Z2             CVOR_A               ULAZ_Z2                 1541.9947507     9.842519685             130               0                 Open   ;
+ P_MAG_Z3             CVOR_A               ULAZ_Z3                 1410.7611549     7.874015748             130               0                 Open   ;
+ P_Z1_HUB             ULAZ_Z1              RAZVOD_Z1                524.9343832     7.874015748             125               0                 Open   ;
+ P_Z1_J01             RAZVOD_Z1            Z1_J01                  147.63779528    1.2598425197             120               0                 Open   ;
+ P_Z1_J02             RAZVOD_Z1            Z1_J02                  147.63779528    1.2598425197             120               0                 Open   ;
+ P_Z1_J03             RAZVOD_Z1            Z1_J03                  187.00787402    1.2598425197             120               0                 Open   ;
+ P_Z1_J04             RAZVOD_Z1            Z1_J04                  187.00787402    1.2598425197             120               0                 Open   ;
+ P_Z1_J05             RAZVOD_Z1            Z1_J05                  226.37795276    1.2598425197             120               0                 Open   ;
+ P_Z1_J06             RAZVOD_Z1            Z1_J06                  226.37795276    1.2598425197             120               0                 Open   ;
+ P_Z1_J07             RAZVOD_Z1            Z1_J07                   265.7480315    1.2598425197             120               0                 Open   ;
+ P_Z1_J08             RAZVOD_Z1            Z1_J08                   265.7480315    1.2598425197             120               0                 Open   ;
+ P_Z1_J09             RAZVOD_Z1            Z1_J09                  305.11811024    1.2598425197             120               0                 Open   ;
+ P_Z1_J10             RAZVOD_Z1            Z1_J10                  305.11811024    1.2598425197             120               0                 Open   ;
+ P_Z1_J11             RAZVOD_Z1            Z1_J11                  344.48818898    1.2598425197             120               0                 Open   ;
+ P_Z1_J12             RAZVOD_Z1            Z1_J12                  344.48818898    1.2598425197             120               0                 Open   ;
+ P_Z1_J13             RAZVOD_Z1            Z1_J13                  383.85826772    1.2598425197             120               0                 Open   ;
+ P_Z1_J14             RAZVOD_Z1            Z1_J14                  383.85826772    1.2598425197             120               0                 Open   ;
+ P_Z1_J15             RAZVOD_Z1            Z1_J15                  423.22834646    1.2598425197             120               0                 Open   ;
+ P_Z1_J16             RAZVOD_Z1            Z1_J16                  423.22834646    1.2598425197             120               0                 Open   ;
+ P_Z1_J17             RAZVOD_Z1            Z1_J17                   462.5984252    1.2598425197             120               0                 Open   ;
+ P_Z1_J18             RAZVOD_Z1            Z1_J18                   462.5984252    1.2598425197             120               0                 Open   ;
+ P_Z1_J19             RAZVOD_Z1            Z1_J19                  501.96850394    3.1496062992             120               0                 Open   ;
+ P_Z2_HUB             ULAZ_Z2              RAZVOD_Z2                524.9343832     7.874015748             125               0                 Open   ;
+ P_Z2_J01             RAZVOD_Z2            Z2_J01                  147.63779528    1.2598425197             120               0                 Open   ;
+ P_Z2_J02             RAZVOD_Z2            Z2_J02                  147.63779528    1.2598425197             120               0                 Open   ;
+ P_Z2_J03             RAZVOD_Z2            Z2_J03                  187.00787402    1.2598425197             120               0                 Open   ;
+ P_Z2_J04             RAZVOD_Z2            Z2_J04                  187.00787402    1.2598425197             120               0                 Open   ;
+ P_Z2_J05             RAZVOD_Z2            Z2_J05                  226.37795276    1.2598425197             120               0                 Open   ;
+ P_Z2_J06             RAZVOD_Z2            Z2_J06                  226.37795276    1.2598425197             120               0                 Open   ;
+ P_Z2_J07             RAZVOD_Z2            Z2_J07                   265.7480315    1.2598425197             120               0                 Open   ;
+ P_Z2_J08             RAZVOD_Z2            Z2_J08                   265.7480315    1.2598425197             120               0                 Open   ;
+ P_Z2_J09             RAZVOD_Z2            Z2_J09                  305.11811024    3.1496062992             120               0                 Open   ;
+ P_Z2_J10             RAZVOD_Z2            Z2_J10                  305.11811024    3.1496062992             120               0                 Open   ;
+ P_Z2_J11             RAZVOD_Z2            Z2_J11                  344.48818898    3.1496062992             120               0                 Open   ;
+ P_Z2_J12             RAZVOD_Z2            Z2_J12                  344.48818898    3.1496062992             120               0                 Open   ;
+ P_Z2_J13             RAZVOD_Z2            Z2_J13                  383.85826772    3.1496062992             120               0                 Open   ;
+ P_Z2_J14             RAZVOD_Z2            Z2_J14                  383.85826772    3.1496062992             120               0                 Open   ;
+ P_Z3_HUB             ULAZ_Z3              RAZVOD_Z3                524.9343832     7.874015748             125               0                 Open   ;
+ P_Z3_J01             RAZVOD_Z3            Z3_J01                  147.63779528    3.1496062992             120               0                 Open   ;
+ P_Z3_J02             RAZVOD_Z3            Z3_J02                  147.63779528    3.1496062992             120               0                 Open   ;
+ P_Z3_J03             RAZVOD_Z3            Z3_J03                  187.00787402    3.1496062992             120               0                 Open   ;
+ P_Z3_J04             RAZVOD_Z3            Z3_J04                  187.00787402    3.1496062992             120               0                 Open   ;
+ P_Z3_J05             RAZVOD_Z3            Z3_J05                  226.37795276    3.1496062992             120               0                 Open   ;
+ P_Z3_J06             RAZVOD_Z3            Z3_J06                  226.37795276    3.1496062992             120               0                 Open   ;
+ P_Z3_J07             RAZVOD_Z3            Z3_J07                   265.7480315    1.2598425197             120               0                 Open   ;
+ P_Z3_J08             RAZVOD_Z3            Z3_J08                   265.7480315    1.2598425197             120               0                 Open   ;
+
+[PUMPS]
+;ID                   Node1                Node2                Properties          
+
+[VALVES]
+;ID                   Node1                Node2                            Diameter Type              Setting           Minor Loss
+
+[TAGS]
+;type      name       tag       
+
+[DEMANDS]
+;ID        Demand     Pattern   
+
+[STATUS]
+;ID        Setting   
+
+[PATTERNS]
+;ID        Multipliers
+
+residential 0.220000 0.150000 0.100000 0.100000 0.180000 0.450000
+residential 0.950000 1.550000 1.700000 1.400000 1.150000 1.050000
+residential 1.100000 1.000000 0.900000 0.950000 1.200000 1.550000
+residential 1.800000 1.700000 1.400000 1.050000 0.700000 0.380000
+
+commercial 0.080000 0.050000 0.050000 0.050000 0.080000 0.250000
+commercial 0.700000 1.300000 1.750000 1.850000 1.800000 1.700000
+commercial 1.600000 1.650000 1.700000 1.600000 1.350000 1.000000
+commercial 0.750000 0.500000 0.350000 0.250000 0.150000 0.100000
+
+industrial 0.350000 0.350000 0.350000 0.350000 0.400000 0.800000
+industrial 1.350000 1.600000 1.600000 1.550000 1.550000 1.500000
+industrial 1.300000 1.550000 1.600000 1.550000 1.450000 1.200000
+industrial 0.850000 0.600000 0.450000 0.400000 0.350000 0.350000
+
+public 0.050000 0.050000 0.050000 0.050000 0.100000 0.300000
+public 0.900000 1.800000 2.100000 1.950000 1.850000 1.900000
+public 1.700000 1.300000 0.900000 0.600000 0.400000 0.300000
+public 0.200000 0.150000 0.100000 0.080000 0.050000 0.050000
+
+[CURVES]
+;ID         X-Value      Y-Value     
+
+[CONTROLS]
+
+[RULES]
+
+[ENERGY]
+GLOBAL PRICE           0.0000
+
+[EMITTERS]
+;ID        Flow coefficient
+
+[QUALITY]
+
+[SOURCES]
+;Node      Type       Quality    Pattern   
+
+[REACTIONS]
+;Type           Pipe/Tank               Coefficient
+
+ ORDER BULK 1
+ ORDER TANK 1
+ ORDER WALL 1
+ GLOBAL BULK 0.0000    
+ GLOBAL WALL 0.0000    
+
+[MIXING]
+;Tank ID             Model Fraction
+
+[TIMES]
+DURATION             24:00:00
+HYDRAULIC TIMESTEP   00:15:00
+QUALITY TIMESTEP     00:06:00
+PATTERN TIMESTEP     01:00:00
+PATTERN START        00:00:00
+REPORT TIMESTEP      00:15:00
+REPORT START         00:00:00
+START CLOCKTIME      00:00:00 AM
+RULE TIMESTEP        00:06:00
+STATISTIC            NONE      
+
+[REPORT]
+
+[OPTIONS]
+UNITS                GPM                 
+HEADLOSS             H-W                 
+SPECIFIC GRAVITY     1
+VISCOSITY            1
+TRIALS               200
+ACCURACY             0.001
+CHECKFREQ            2
+MAXCHECK             10
+UNBALANCED           STOP                
+PATTERN              1                   
+DEMAND MULTIPLIER    1
+DEMAND MODEL         PDA
+MINIMUM PRESSURE     0.00
+REQUIRED PRESSURE    28.43
+PRESSURE EXPONENT    0.5
+EMITTER EXPONENT     0.5
+QUALITY              NONE                
+DIFFUSIVITY          1
+TOLERANCE            0.01
+
+[COORDINATES]
+;Node      X-Coord    Y-Coord   
+IZVOR               0.000000000        600.000000000
+CRP               220.000000000        600.000000000
+TORANJ            220.000000000       1150.000000000
+CVOR_A            700.000000000        600.000000000
+ULAZ_Z1           520.000000000        900.000000000
+ULAZ_Z2          1150.000000000        700.000000000
+ULAZ_Z3          1000.000000000        260.000000000
+RAZVOD_Z1         720.000000000        900.000000000
+Z1_J01            800.000000000        970.000000000
+Z1_J02            800.000000000        830.000000000
+Z1_J03            862.000000000        970.000000000
+Z1_J04            862.000000000        830.000000000
+Z1_J05            924.000000000        970.000000000
+Z1_J06            924.000000000        830.000000000
+Z1_J07            986.000000000        970.000000000
+Z1_J08            986.000000000        830.000000000
+Z1_J09           1048.000000000        970.000000000
+Z1_J10           1048.000000000        830.000000000
+Z1_J11           1110.000000000        970.000000000
+Z1_J12           1110.000000000        830.000000000
+Z1_J13           1172.000000000        970.000000000
+Z1_J14           1172.000000000        830.000000000
+Z1_J15           1234.000000000        970.000000000
+Z1_J16           1234.000000000        830.000000000
+Z1_J17           1296.000000000        970.000000000
+Z1_J18           1296.000000000        830.000000000
+Z1_J19           1358.000000000        970.000000000
+RAZVOD_Z2        1620.000000000        700.000000000
+Z2_J01           1700.000000000        770.000000000
+Z2_J02           1700.000000000        630.000000000
+Z2_J03           1762.000000000        770.000000000
+Z2_J04           1762.000000000        630.000000000
+Z2_J05           1824.000000000        770.000000000
+Z2_J06           1824.000000000        630.000000000
+Z2_J07           1886.000000000        770.000000000
+Z2_J08           1886.000000000        630.000000000
+Z2_J09           1948.000000000        770.000000000
+Z2_J10           1948.000000000        630.000000000
+Z2_J11           2010.000000000        770.000000000
+Z2_J12           2010.000000000        630.000000000
+Z2_J13           2072.000000000        770.000000000
+Z2_J14           2072.000000000        630.000000000
+RAZVOD_Z3        1320.000000000        180.000000000
+Z3_J01           1400.000000000        250.000000000
+Z3_J02           1400.000000000        110.000000000
+Z3_J03           1462.000000000        250.000000000
+Z3_J04           1462.000000000        110.000000000
+Z3_J05           1524.000000000        250.000000000
+Z3_J06           1524.000000000        110.000000000
+Z3_J07           1586.000000000        250.000000000
+Z3_J08           1586.000000000        110.000000000
+
+[VERTICES]
+;Link      X-Coord    Y-Coord   
+
+[LABELS]
+
+[BACKDROP]
+UNITS    NONE
+
+[END]

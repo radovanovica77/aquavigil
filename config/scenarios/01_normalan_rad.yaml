@@ -1,0 +1,13 @@
+id: "01_normalan_rad"
+name: "Normalan rad"
+description: >
+  Osnovni slucaj bez ijednog kvara. Sluzi kao merilo: sve sto sistem ovde
+  prijavi je lazan alarm. Bez ovog scenarija stopa laznih alarma se ne
+  moze izmeriti, pa se ni tacnost ne moze braniti.
+seed: 1001
+start: "2025-06-01T00:00"
+duration: "14d"
+step: "15m"
+faults: []
+notes:
+  - "Ocekivani ishod: nijedan alarm, sve presude 'uredno stanje'."

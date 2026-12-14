@@ -1,0 +1,47 @@
+# ============================================================
+#  AquaVigil - IoT sistem za daljinsko ocitavanje vodomera
+#
+#  VAZNO: potreban je Python 3.10 - 3.13 (preporuceno 3.12).
+#  Na Pythonu 3.14 WNTR nema gotov paket za Windows i pip
+#  pokusava da kompajlira C++ izvorni kod, sto trazi Visual
+#  C++ Build Tools. Provera pre instalacije:  python --version
+#
+#  Instalacija:  pip install -r requirements.txt
+# ============================================================
+
+# --- Hidraulicka simulacija mreze -------------------------------
+# WNTR u sebi nosi kompajlirani EPANET solver - nije potrebna
+# nikakva spoljna instalacija EPANET-a.
+wntr>=1.3,<2.0
+six>=1.16                  # WNTR ga uvozi; bez njega pada na rezervni solver
+
+# --- Numerika i rad sa podacima ---------------------------------
+# Gornje granice su namerne: pandas 3.x i numpy 3.x uvode krupne
+# promene sa kojima WNTR jos nije uskladjen. Bez ovih granica pip
+# povlaci najnovije verzije i instalacija puca.
+numpy>=1.26,<3.0
+pandas>=2.1,<3.0
+scipy>=1.11,<2.0
+
+# --- Detekcija i predvidjanje -----------------------------------
+scikit-learn>=1.4,<2.0     # Isolation Forest, klasterovanje
+statsmodels>=0.14,<1.0     # SARIMA, sezonska dekompozicija
+
+# --- Graf mreze -------------------------------------------------
+networkx>=3.2,<4.0         # topologija mreze, zone, obilazak grafa
+
+# --- Konfiguracija ----------------------------------------------
+PyYAML>=6.0                # settings.yaml, scenariji, profili
+
+# --- Bezbednost i integritet -----------------------------------
+cryptography>=42.0         # AES-128 sifrovanje korisnog tereta poruke
+
+# --- Dashboard --------------------------------------------------
+streamlit>=1.36,<2.0       # web aplikacija sa vise stranica
+plotly>=5.20,<7.0          # interaktivni grafici
+folium>=0.16,<1.0          # mapa mreze
+streamlit-folium>=0.20,<1.0
+
+# --- Izvestaji --------------------------------------------------
+Jinja2>=3.1,<4.0           # HTML sabloni izvestaja
+reportlab>=4.1,<5.0        # generisanje PDF izvestaja

@@ -1,0 +1,32 @@
+id: "06_zaglavljeno_brojilo"
+name: "Zaglavljeno brojilo i mamac odsustva"
+description: >
+  Kljucni test razlikovanja. Jedno brojilo je stvarno zaglavljeno, a
+  jedno domacinstvo je legitimno na odmoru. Oba prijavljuju nultu
+  potrosnju. Sistem mora da ih razdvoji — inace saljemo ekipu na teren
+  kod coveka koji je na moru.
+seed: 1006
+start: "2025-06-01T00:00"
+duration: "14d"
+step: "15m"
+faults:
+  - fault: "stuck_meter"
+    target: "VM-Z1-19"
+    start: "2025-06-05T11:00"
+    magnitude: 0.0
+    params: { freeze_totalizer: true }
+    description: "Mehanizam zaglavljen, stanje brojila se ne menja."
+
+  - fault: "vacation"
+    target: "VM-Z1-11"
+    start: "2025-06-06T05:00"
+    end: "2025-06-15T20:00"
+    magnitude: 0.0
+    params: {}
+    description: "MAMAC: domacinstvo na odmoru, nulta potrosnja je opravdana."
+notes:
+  - "Razlika: zaglavljeno brojilo pravi VISAK u zonskom bilansu (voda se trosi,"
+  - "a ne registruje), dok odsustvo ne pravi nista — voda nije ni potrosena."
+  - "Meta je javna ustanova (3200 l/dan): manji potrosac ne bi bio otkriv ovom metodom,"
+  - "jer njegov manjak tone u sum bilansa zone. To je stvarno ogranicenje bilansa mase"
+  - "i sistem ga prikazuje kao takvo, umesto da izmislja presudu."
