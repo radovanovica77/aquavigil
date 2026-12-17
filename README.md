@@ -83,13 +83,13 @@ metode sam prikazuje na stranici **Ograničenja**.
 |---|---|
 | Jezik | Python 3.12 (podržano 3.10–3.13) |
 | Hidraulika | WNTR (EPANET solver) |
-| Podaci i numerika | NumPy, pandas, SciPy |
-| Detekcija i prognoza | scikit-learn (Isolation Forest), statsmodels (SARIMA) |
-| Graf mreže | NetworkX |
+| Podaci i numerika | NumPy, pandas |
+| Prognoza potrošnje | statsmodels (Holtovo eksponencijalno izravnanje sa trendom) |
+| Fuzija dokaza | sopstvena implementacija Dempster–Shafer teorije (`fusion/`) |
 | Bezbednost | cryptography (AES-128-GCM, HKDF-SHA256), lanac heševa |
 | Skladište | SQLite |
 | Web aplikacija | Streamlit, Plotly, Folium |
-| Izveštaji | Jinja2 (HTML), ReportLab (PDF) |
+| Izveštaji | HTML šabloni (Python `str.format`), ReportLab (PDF) |
 | Konfiguracija | YAML |
 
 ---

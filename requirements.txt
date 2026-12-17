@@ -21,14 +21,13 @@ six>=1.16                  # WNTR ga uvozi; bez njega pada na rezervni solver
 # povlaci najnovije verzije i instalacija puca.
 numpy>=1.26,<3.0
 pandas>=2.1,<3.0
-scipy>=1.11,<2.0
+scipy>=1.11,<2.0           # potreban WNTR-u
 
-# --- Detekcija i predvidjanje -----------------------------------
-scikit-learn>=1.4,<2.0     # Isolation Forest, klasterovanje
-statsmodels>=0.14,<1.0     # SARIMA, sezonska dekompozicija
+# --- Prognoza ---------------------------------------------------
+statsmodels>=0.14,<1.0     # Holtovo izravnanje: prognoza mesecne potrosnje (D4)
 
 # --- Graf mreze -------------------------------------------------
-networkx>=3.2,<4.0         # topologija mreze, zone, obilazak grafa
+networkx>=3.2,<4.0         # potreban WNTR-u (graf hidraulicke mreze)
 
 # --- Konfiguracija ----------------------------------------------
 PyYAML>=6.0                # settings.yaml, scenariji, profili
@@ -43,5 +42,4 @@ folium>=0.16,<1.0          # mapa mreze
 streamlit-folium>=0.20,<1.0
 
 # --- Izvestaji --------------------------------------------------
-Jinja2>=3.1,<4.0           # HTML sabloni izvestaja
 reportlab>=4.1,<5.0        # generisanje PDF izvestaja
